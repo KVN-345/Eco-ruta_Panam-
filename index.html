@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EcoRuta Panamá</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef7e4;--card:#fafff3;--sage:#d6ebc4;--leaf:#4c9a5a;--deep:#1c4a38;--ink:#22392b;--mut:#587363;--sun:#f1c04e;--red:#c0503a;--line:#c5dfb3;--hero1:#cfe8b9;--hero2:#eef7e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#13241b;--card:#1b3126;--sage:#264636;--leaf:#7cc78a;--deep:#d3efc3;--ink:#e3f2d9;--mut:#9fbfa9;--line:#2f5442;--hero1:#1f3d2d;--hero2:#13241b}}
+:root[data-theme=dark]{--bg:#13241b;--card:#1b3126;--sage:#264636;--leaf:#7cc78a;--deep:#d3efc3;--ink:#e3f2d9;--mut:#9fbfa9;--line:#2f5442;--hero1:#1f3d2d;--hero2:#13241b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',Figtree,system-ui,sans-serif;color:var(--deep);line-height:1.1;margin:0}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 5vw}
+.logo{display:flex;gap:8px;align-items:center;font:800 22px 'Bricolage Grotesque',sans-serif;color:var(--deep)}
+nav{display:flex;gap:6px;background:var(--sage);padding:5px;border-radius:999px;overflow-x:auto}
+nav button{border:0;background:none;padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:700;color:var(--mut);white-space:nowrap}
+nav button[aria-current=page]{background:var(--card);color:var(--deep);box-shadow:0 2px 0 var(--line)}
+nav b{background:var(--sun);color:#3a2d00;border-radius:99px;padding:0 7px;margin-left:4px;font-size:12px}
+.hero{position:relative;background:linear-gradient(var(--hero1),var(--hero2));padding:40px 5vw 120px;overflow:hidden}
+.hero h1{font-size:clamp(34px,6vw,64px);max-width:15ch;letter-spacing:-.02em}
+.hero p{max-width:46ch;color:var(--mut);font-size:18px}
+.hills{position:absolute;left:0;bottom:-1px;width:100%;height:110px}
+.leaf{position:absolute;opacity:.5;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(14deg) translateY(10px)}}
+@media(prefers-reduced-motion:reduce){.leaf{animation:none}}
+main{padding:0 5vw 60px;max-width:1180px;margin:auto}
+.search{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;background:var(--card);border:2px solid var(--line);border-radius:30px 30px 30px 8px;padding:18px;margin-top:-70px;position:relative}
+label{display:flex;flex-direction:column;font-size:13px;font-weight:700;color:var(--mut);gap:4px}
+input,select{border:2px solid var(--line);background:var(--bg);border-radius:14px;padding:10px 12px;min-height:44px}
+.sec{margin:34px 0 14px;display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap}
+.sec h2{font-size:28px}.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.tour{background:var(--card);border:2px solid var(--line);border-radius:28px 28px 28px 6px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s}
+.tour:hover{transform:translateY(-3px)}
+.ban{height:110px;display:grid;place-items:center;font-size:52px;background:linear-gradient(135deg,var(--sage),var(--hero1));border-radius:0 0 60% 20%/0 0 40% 20%}
+.tb{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.tb h3{font-size:20px}.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{background:var(--sage);border-radius:99px;padding:2px 10px;font-size:13px;font-weight:600;color:var(--deep)}
+.price{font:800 20px 'Bricolage Grotesque';color:var(--leaf)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
+.chip{border:2px solid var(--leaf);background:none;border-radius:14px;padding:6px 10px;cursor:pointer;font-size:13px;font-weight:700;text-align:left}
+.chip:hover{background:var(--sage)}.chip.low{border-color:var(--sun)}.chip.full{border-style:dashed;border-color:var(--mut);color:var(--mut)}
+.btn{background:var(--deep);color:var(--bg);border:0;border-radius:16px;padding:12px 20px;font-weight:700;cursor:pointer;min-height:44px}
+[data-theme=dark] .btn{color:#10201a}
+.btn.ghost{background:none;color:var(--deep);border:2px solid var(--line)}.btn.red{background:var(--red);color:#fff}.btn.sm{padding:6px 12px;min-height:36px;font-size:14px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);gap:10px}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px;margin-bottom:16px}
+.pill{border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--sage)}
+.pill.Confirmada,.pill.Completada{background:var(--leaf);color:#fff}.pill.Vencida,.pill.Cancelada{background:var(--red);color:#fff}.pill.pend{background:var(--sun);color:#3a2d00}
+.bar{height:10px;background:var(--sage);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--leaf)}
+.step{display:flex;gap:10px;align-items:center}.step button{width:40px;height:40px;border-radius:50%;border:2px solid var(--leaf);background:none;font-size:20px;cursor:pointer}
+dialog{border:0;border-radius:28px 28px 28px 8px;background:var(--card);color:var(--ink);padding:22px;width:min(440px,92vw);box-shadow:0 20px 60px #0004}
+dialog::backdrop{background:#10241a99}
+dialog .btn{width:100%;margin-top:10px}
+.warn{background:#f1c04e33;border-radius:12px;padding:10px}
+.ticket{border:2px dashed var(--leaf);border-radius:20px;padding:16px;text-align:center;margin:12px 0}
+.code{font:800 28px 'Bricolage Grotesque';letter-spacing:.15em;color:var(--deep)}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--deep);color:var(--bg);padding:12px 20px;border-radius:99px;transition:transform .3s;z-index:99;max-width:90vw}
+#toast.on{transform:translate(-50%,0)}
+.view{display:none}.view.on{display:block}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+footer{text-align:center;color:var(--mut);padding:30px 5vw;font-size:14px}
+</style></head><body>
+<header>
+ <div class="logo"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 34C4 16 16 5 35 5c1 19-9 31-26 30" fill="#4c9a5a"/><path d="M8 33C14 22 22 15 31 9" stroke="#eef7e4" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>EcoRuta Panamá</div>
+ <nav aria-label="Secciones"><button data-go="explorar">Explorar</button><button data-go="pases">Mis pases <b id="nb" hidden></b></button><button data-go="guia">Soy guía</button><button data-go="admin">Administración</button></nav>
+</header>
+
+<section id="v-explorar" class="view">
+ <div class="hero">
+  <svg class="leaf" style="right:8%;top:30px" width="90" height="90" viewBox="0 0 40 40"><path d="M6 34C4 16 16 5 35 5c1 19-9 31-26 30" fill="#4c9a5a"/></svg>
+  <svg class="leaf" style="right:24%;top:90px;animation-delay:-3s" width="50" height="50" viewBox="0 0 40 40"><path d="M6 34C4 16 16 5 35 5c1 19-9 31-26 30" fill="#7cc78a"/></svg>
+  <h1>Reserva el interior de Panamá, directo con quien lo conoce.</h1>
+  <p>Lanchas, senderos, fincas y aves. Elige la salida, paga y recibe tu pase en el celular.</p>
+  <svg class="hills" viewBox="0 0 1200 110" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70C150 20 300 20 450 60S750 100 900 50 1100 20 1200 50V110H0Z" fill="#b8dc9f" opacity=".7"/><path d="M0 90C200 50 350 60 520 85S850 100 1000 70 1150 60 1200 75V110H0Z" fill="var(--bg)"/></svg>
+ </div>
+ <main>
+  <div class="search" role="search">
+   <label>Provincia<select id="fp"><option value="">Todas</option></select></label>
+   <label>Actividad<select id="fa"><option value="">Todas</option></select></label>
+   <label>Fecha<input type="date" id="fd"></label>
+   <label>Personas<input type="number" id="fq" min="1" max="12" value="2"></label>
+  </div>
+  <div class="sec"><h2>Experiencias disponibles</h2><span class="mut" id="cnt"></span></div>
+  <div class="grid" id="tours"></div>
+ </main>
+</section>
+
+<section id="v-pases" class="view"><main><div class="sec"><h2>Mis pases</h2></div><div id="mis"></div></main></section>
+
+<section id="v-guia" class="view"><main>
+ <div class="sec"><h2>Panel del guía</h2><label>Guía<select id="gp"></select></label></div>
+ <div class="two">
+  <div class="panel"><h3>Publicar una salida</h3><p class="mut">Tres datos y listo.</p>
+   <label>Tour<select id="gt"></select></label><br>
+   <label>Fecha y hora<input type="datetime-local" id="gd"></label><br>
+   <label>Cupos<input type="number" id="gc" min="1" max="40" value="8"></label>
+   <button class="btn" data-act="addsal">Publicar salida</button></div>
+  <div class="panel"><h3>Validar pase</h3><p class="mut">Escribe el código corto. Funciona sin señal con la lista descargada.</p>
+   <label>Código<input id="gv" placeholder="ECO-1234" autocomplete="off"></label>
+   <button class="btn" data-act="val">Validar pase</button><p id="vm" role="status"></p></div>
+ </div>
+ <div class="panel"><h3>Ocupación de mis salidas</h3><div id="ocu"></div></div>
+</main></section>
+
+<section id="v-admin" class="view"><main>
+ <div class="sec"><h2>Administración</h2><button class="btn ghost sm" data-act="reset">Reiniciar demostración</button></div>
+ <div class="two"><div class="panel"><h3>Metas a 3 meses</h3><div id="kpi"></div></div>
+ <div class="panel"><h3>Proveedores por aprobar</h3><div id="prov"></div></div></div>
+</main></section>
+
+<footer>Prototipo del proyecto EcoRuta Panamá · Universidad Interamericana de Panamá · Los pagos y códigos QR son simulados.</footer>
+<dialog id="m" aria-live="polite"></dialog><div id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s),H=36e5,KEY='ecoruta-v3';
+let S,M={},view='explorar';
+const P0=[[1,'Ernesto Pitti','Colón',1],[2,'Cooperativa Barú Verde','Chiriquí',1],[3,'Finca La Esperanza','Coclé',1],[4,'Kayak Chame','Panamá Oeste',1],[5,'Sendero Cerro Azul','Panamá',0],[6,'Bocas Aventura Local','Bocas del Toro',1],[7,'Cooperativa Pirre Verde','Darién',1],[8,'Artesanos y Guías de Ocú','Herrera',1],[9,'Guías de Isla Iguana','Los Santos',1],[10,'Guías de Santa Catalina','Veraguas',1],[11,'Naturaleza Capital','Panamá',1]];
+const T0=[[1,'Paseo en lancha por el río Chagres','Lancha',35,'🛶'],[2,'Amanecer en el volcán Barú','Senderismo',55,'⛰️'],[2,'Aves del bosque de Boquete','Aves',40,'🦜'],[1,'Snorkel y manglares en Portobelo','Lancha',45,'🐠'],[3,'Café y trapiche en El Valle','Finca',30,'🌱'],[3,'Cultura viva en Penonomé','Cultura',25,'🎭'],[4,'Cascadas y sendero en Chame','Senderismo',28,'💧'],[5,'Aves y sendero en Cerro Azul','Aves',38,'🦅'],
+[6,'Delfines, Cayo Zapatilla y snorkel','Lancha',55,'🐬'],[6,'Ranas rojas y playa en Isla Bastimentos','Senderismo',30,'🐸'],
+[7,'Aves y selva en Punta Patiño','Aves',70,'🦅'],[7,'Piragua y cultura Emberá en Darién','Cultura',60,'🪶'],
+[8,'Sombrero pintao y artesanía en Ocú','Cultura',22,'👒'],[8,'Desierto de Sarigua al atardecer','Senderismo',20,'🏜️'],
+[9,'Snorkel y senderos en Isla Iguana','Lancha',40,'🏝️'],[9,'Tortugas marinas en Isla Cañas','Fauna marina',35,'🐢'],[9,'Clase de surf en Playa Venao','Surf',35,'🏄'],
+[10,'Snorkel en el Parque Nacional Coiba','Lancha',95,'🐠'],[10,'Clase de surf en Santa Catalina','Surf',40,'🌊'],[10,'Café y cascadas en Santa Fe','Finca',32,'☕'],
+[11,'Aves en Pipeline Road, Soberanía','Aves',45,'🐦'],[11,'Isla Taboga y snorkel','Lancha',38,'🌴'],[11,'Bosque tropical en el Parque Metropolitano','Senderismo',15,'🌳'],[11,'Panamá Viejo y Casco Antiguo a pie','Cultura',25,'🏛️'],
+[4,'Parque Nacional Altos de Campana','Senderismo',30,'🌄']];
+function seed(){const d=new Date();d.setHours(0,0,0,0);const b=+d,D=864e5;
+ const p=P0.map(x=>({id:x[0],n:x[1],pv:x[2],ok:x[3]}));
+ const t=T0.map((x,i)=>({id:i+1,p:x[0],n:x[1],a:x[2],pr:x[3],e:x[4],pv:p.find(q=>q.id==x[0]).pv}));
+ let k=1;const s=[];
+ t.forEach((x,i)=>{const c=8+(i%3)*2;for(let d=1;d<=21;d++)if((d+i)%3==0)s.push({id:k++,t:x.id,at:b+d*D+[7,9,8,14][(d+i)%4]*H,c,l:Math.max(0,c-(d*3+i*5)%c)})});
+ s[0].at=Math.ceil((Date.now()+20*H)/H)*H;s[1].l=0;s[7].l=2;
+ return{p,t,s,r:[],w:[],n:1}}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.t)return x}catch(e){}return seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const tour=i=>S.t.find(x=>x.id==i),sal=i=>S.s.find(x=>x.id==i),prv=i=>S.p.find(x=>x.id==i);
+const fd=ms=>new Date(ms).toLocaleDateString('es-PA',{weekday:'short',day:'numeric',month:'short'})+', '+new Date(ms).toLocaleTimeString('es-PA',{hour:'numeric',minute:'2-digit'});
+function toast(t){const e=$('#toast');e.textContent=t;e.className='on';clearTimeout(toast.h);toast.h=setTimeout(()=>e.className='',3800)}
+function mod(h){$('#m').innerHTML=h;if(!$('#m').open)$('#m').showModal()}
+function freed(s){S.w.filter(e=>e.s==s.id&&!e.n&&e.q<=s.l).forEach(e=>e.n=1)}
+
+/* Explorar */
+function fill(id,arr){const e=$(id);arr.forEach(v=>e.insertAdjacentHTML('beforeend',`<option>${v}</option>`))}
+function renderTours(){
+ const pv=$('#fp').value,ac=$('#fa').value,dt=$('#fd').value,q=+$('#fq').value||1,now=Date.now();
+ const list=S.t.filter(t=>prv(t.p).ok&&(!pv||t.pv==pv)&&(!ac||t.a==ac)).map(t=>({t,s:S.s.filter(s=>s.t==t.id&&s.at>now&&(!dt||new Date(s.at).toLocaleDateString('en-CA')==dt)).sort((a,b)=>a.at-b.at)})).filter(x=>x.s.length);
+ $('#cnt').textContent=list.length+' resultados para '+q+(q>1?' personas':' persona');
+ $('#tours').innerHTML=list.length?list.map(({t,s})=>`<article class="tour"><div class="ban" aria-hidden="true">${t.e}</div><div class="tb"><h3>${t.n}</h3><div class="tags"><span class="tag">${t.pv}</span><span class="tag">${t.a}</span></div><div class="mut">Guía: ${prv(t.p).n}</div><div class="price">B/. ${t.pr} <small class="mut">por persona</small></div><div class="chips">${s.slice(0,4).map(x=>`<button class="chip ${x.l==0?'full':x.l<q||x.l<=3?'low':''}" data-act="res" data-s="${x.id}">${fd(x.at)}<br>${x.l==0?'Llena · lista de espera':x.l+' cupos'}</button>`).join('')}</div></div></article>`).join(''):`<div class="panel">No hay salidas con esos filtros. ${pv&&!S.t.some(t=>t.pv==pv&&prv(t.p).ok)?'Aún no hay guías activos en '+pv+'.':'Prueba otra fecha o actividad.'} <button class="btn sm" data-act="clr" style="width:auto">Limpiar filtros</button></div>`}
+
+/* Reservar */
+function resModal(){const s=sal(M.s),t=tour(s.t),ok=s.l>=M.q;
+ mod(`<h3>${t.e} ${t.n}</h3><p class="mut">${fd(s.at)} · ${t.pv}</p>
+ <div class="row"><span>Personas</span><div class="step"><button data-act="q-" aria-label="Menos personas">−</button><b>${M.q}</b><button data-act="q+" aria-label="Más personas">+</button></div></div>
+ <div class="row"><span>Cupos libres</span><b>${s.l} de ${s.c}</b></div><div class="row"><span>Total</span><b>B/. ${t.pr*M.q}</b></div>
+ ${ok?`<p class="mut">Apartamos tus cupos 15 minutos mientras pagas.</p><button class="btn" data-act="hold">Apartar cupos</button>`:`<p class="warn">No hay cupos para ${M.q} ${M.q>1?'personas':'persona'}. Te avisamos si alguien cancela.</p><button class="btn" data-act="wait">Unirme a la lista de espera</button>`}
+ <button class="btn ghost" data-act="close">Cerrar</button>`)}
+function payModal(id){const r=S.r.find(x=>x.id==id),t=tour(sal(r.s).t);M.pay=id;
+ mod(`<h3>Pagar tu reserva</h3><p class="mut">${t.e} ${t.n} · ${r.q} ${r.q>1?'personas':'persona'}</p>
+ <div class="ticket">Tus cupos vencen en <div class="code" id="cd">--:--</div></div>
+ <div class="row"><span>Total</span><b>B/. ${t.pr*r.q}</b></div>
+ <fieldset style="border:0;padding:0;margin:10px 0"><legend class="mut">Método de pago</legend><label style="flex-direction:row;gap:8px"><input type="radio" name="mp" value="Tarjeta" checked> Tarjeta</label><label style="flex-direction:row;gap:8px"><input type="radio" name="mp" value="Yappy"> Yappy</label></fieldset>
+ <button class="btn" data-act="pay" data-r="${id}">Pagar B/. ${t.pr*r.q}</button>
+ <button class="btn ghost" data-act="rej" data-r="${id}">Simular pago rechazado</button><button class="btn ghost" data-act="close">Pagar después</button>`);tick()}
+function passModal(id){const r=S.r.find(x=>x.id==id),t=tour(sal(r.s).t);
+ mod(`<h3>Tu pase digital</h3><div class="ticket">${qr(r.pase)}<div class="code">${r.pase}</div><p class="mut">${t.e} ${t.n}<br>${fd(sal(r.s).at)} · ${r.q} ${r.q>1?'personas':'persona'}</p></div><p class="mut">Muestra el código QR o dicta el código corto al guía.</p><button class="btn" data-act="close">Listo</button>`)}
+function qr(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;const N=21;let d='';const f=(x,y)=>(x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9);
+ for(let y=0;y<N;y++)for(let x=0;x<N;x++){let on;if(f(x,y)){const a=x<8?x:x-(N-7),b=y<8?y:y-(N-7);const u=Math.max(Math.abs(a-3),Math.abs(b-3));on=u!=2&&u<4}else{h=(h*1664525+1013904223)>>>0;on=h>>>28&1}
+  if(on)d+=`M${x} ${y}h1v1h-1z`}
+ return`<svg viewBox="-1 -1 ${N+2} ${N+2}" width="150" height="150" role="img" aria-label="Código QR simulado"><rect x="-1" y="-1" width="${N+2}" height="${N+2}" fill="#fff"/><path d="${d}" fill="#1c4a38"/></svg>`}
+
+/* Mis pases */
+function renderPases(){const now=Date.now(),R=[...S.r].reverse();
+ $('#mis').innerHTML=(R.length?R.map(r=>{const s=sal(r.s),t=tour(s.t),pend=r.st=='Pendiente de pago';
+  return`<div class="panel"><div class="row" style="border:0"><div><h3>${t.e} ${t.n}</h3><span class="mut">${fd(s.at)} · ${r.q} ${r.q>1?'personas':'persona'} · B/. ${t.pr*r.q}</span></div><span class="pill ${pend?'pend':r.st}">${r.st}</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">${pend?`<button class="btn sm" data-act="paym" data-r="${r.id}">Pagar ahora</button>`:''}${r.st=='Confirmada'?`<button class="btn sm" data-act="pase" data-r="${r.id}">Ver pase</button>`:''}${pend||r.st=='Confirmada'?`<button class="btn ghost sm" data-act="cancel" data-r="${r.id}">Cancelar</button>`:''}</div></div>`}).join(''):`<div class="panel">Aún no tienes reservas. <button class="btn sm" data-go="explorar" style="width:auto">Buscar experiencias</button></div>`)
+ +(S.w.length?`<div class="sec"><h2>Lista de espera</h2></div>`+S.w.map(e=>{const s=sal(e.s),t=tour(s.t);return`<div class="panel row" style="border:0"><span>${t.e} ${t.n}<br><span class="mut">${fd(s.at)} · ${e.q} personas</span></span>${e.n&&s.l>=e.q?`<button class="btn sm" data-act="res" data-s="${s.id}" data-q="${e.q}" style="width:auto">¡Hay cupo! Reservar</button>`:`<span class="pill">En espera</span>`}</div>`}).join(''):'');
+ const n=S.r.filter(r=>r.st=='Confirmada'||r.st=='Pendiente de pago').length;$('#nb').hidden=!n;$('#nb').textContent=n}
+
+/* Guía */
+const gp=()=>+$('#gp').value;
+function renderGuia(){const keep=$('#gp').value;$('#gp').innerHTML=S.p.filter(p=>p.ok).map(p=>`<option value="${p.id}">${p.n}</option>`).join('');if(keep)$('#gp').value=keep;
+ const mine=S.t.filter(t=>t.p==gp());$('#gt').innerHTML=mine.map(t=>`<option value="${t.id}">${t.n}</option>`).join('');
+ const ss=S.s.filter(s=>mine.some(t=>t.id==s.t)&&s.at>Date.now()).sort((a,b)=>a.at-b.at);
+ $('#ocu').innerHTML=ss.map(s=>{const o=s.c-s.l;return`<div class="row"><span style="flex:1">${tour(s.t).e} ${fd(s.at)}</span><div class="bar" style="flex:1" aria-hidden="true"><i style="width:${o/s.c*100}%"></i></div><b>${o}/${s.c}</b></div>`}).join('')||'<p class="mut">Aún no tienes salidas publicadas.</p>'}
+
+/* Admin */
+function renderAdmin(){const paid=S.r.filter(r=>['Confirmada','Completada','No presentada','Reembolsada'].includes(r.st)).length,act=S.p.filter(p=>p.ok).length,over=S.s.some(s=>s.l<0||s.l>s.c);
+ const k=(l,v,m)=>`<div class="row" style="display:block;border:0"><div style="display:flex;justify-content:space-between"><span>${l}</span><b>${v}</b></div><div class="bar"><i style="width:${Math.min(100,v/m*100)}%"></i></div></div>`;
+ $('#kpi').innerHTML=k('Proveedores activos (meta 40)',act,40)+k('Reservas pagadas (meta 300)',paid,300)+`<div class="row"><span>Casos de sobreventa (meta 0)</span><span class="pill ${over?'Vencida':'Confirmada'}">${over?'Revisar':'0'}</span></div>`;
+ const pend=S.p.filter(p=>!p.ok);$('#prov').innerHTML=pend.map(p=>`<div class="row"><span>${p.n}<br><span class="mut">${p.pv}</span></span><button class="btn sm" data-act="ok" data-p="${p.id}" style="width:auto">Aprobar</button></div>`).join('')||'<p class="mut">No hay solicitudes pendientes.</p>'}
+
+/* Reloj: vence reservas, cierra salidas */
+function tick(){const now=Date.now();let ch=0;
+ S.r.forEach(r=>{const s=sal(r.s);
+  if(r.st=='Pendiente de pago'&&now>r.v){r.st='Vencida';s.l+=r.q;freed(s);ch=1;if(M.pay==r.id){$('#m').close();toast('Se acabó el tiempo. Liberamos tus cupos.')}}
+  if(r.st=='Confirmada'&&now>s.at+24*H){r.st='No presentada';ch=1}});
+ const r=S.r.find(x=>x.id==M.pay);const c=$('#cd');if(c&&r){const t=Math.max(0,r.v-now);c.textContent=String(Math.floor(t/6e4)).padStart(2,'0')+':'+String(Math.floor(t/1e3)%60).padStart(2,'0')}
+ if(ch){save();all()}}
+setInterval(tick,1000);
+
+function all(){renderTours();renderPases();renderGuia();renderAdmin()}
+function go(v){view=v;document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id=='v-'+v));document.querySelectorAll('nav button').forEach(b=>b.dataset.go==v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ if(location.hash!='#'+v)location.hash=v;scrollTo(0,0);all()}
+
+const A={
+ close(){$('#m').close()},
+ clr(){['fp','fa','fd'].forEach(i=>$('#'+i).value='');renderTours()},
+ res(e){M={s:+e.dataset.s,q:+e.dataset.q||Math.max(1,+$('#fq').value||1)};resModal()},
+ 'q+'(){M.q=Math.min(12,M.q+1);resModal()},'q-'(){M.q=Math.max(1,M.q-1);resModal()},
+ hold(){const s=sal(M.s);if(s.l<M.q){resModal();return}s.l-=M.q;const r={id:S.n++,s:s.id,q:M.q,st:'Pendiente de pago',v:Date.now()+15*60e3};S.r.push(r);save();all();payModal(r.id)},
+ wait(){S.w.push({s:M.s,q:M.q,n:0});save();all();$('#m').close();toast('Estás en la lista de espera. Te avisamos si se libera un cupo.')},
+ paym(e){payModal(+e.dataset.r)},
+ pay(e){const r=S.r.find(x=>x.id==e.dataset.r);if(r.st!='Pendiente de pago')return;r.st='Confirmada';r.mp=document.querySelector('[name=mp]:checked').value;r.pase='ECO-'+String(1000+Math.floor(Math.random()*9000));save();all();passModal(r.id);M.pay=0},
+ rej(){toast('Pago rechazado. Puedes reintentar antes de que venza el plazo.')},
+ pase(e){passModal(+e.dataset.r)},
+ cancel(e){const r=S.r.find(x=>x.id==e.dataset.r),s=sal(r.s);const msg=r.st=='Confirmada'?((s.at-Date.now())>=24*H?'Reserva cancelada. Solicitamos tu reembolso.':'Reserva cancelada sin reembolso: faltaban menos de 24 horas.'):'Reserva cancelada.';
+  r.st=r.st=='Confirmada'&&(s.at-Date.now())>=24*H?'Reembolsada':'Cancelada';s.l+=r.q;freed(s);save();all();toast(msg)},
+ addsal(){const t=+$('#gt').value,at=new Date($('#gd').value).getTime(),c=+$('#gc').value;
+  if(!t||!at||at<=Date.now()){toast('Elige una fecha y hora futuras.');return}if(!(c>0)){toast('Los cupos deben ser mayores que 0.');return}
+  S.s.push({id:Math.max(...S.s.map(x=>x.id))+1,t,at,c,l:c});save();all();toast('Salida publicada. Ya aparece en la búsqueda.')},
+ val(){const c=$('#gv').value.trim().toUpperCase(),r=S.r.find(x=>x.pase==c),m=$('#vm');
+  if(!r)m.textContent='Ese código no existe. Revisa que esté bien escrito.';
+  else if(tour(sal(r.s).t).p!=gp())m.textContent='Ese pase es de otra salida, no de las tuyas.';
+  else if(r.st=='Completada')m.textContent='Ese pase ya fue usado.';
+  else if(r.st!='Confirmada')m.textContent='Ese pase no está activo: '+r.st+'.';
+  else{r.st='Completada';save();all();m.textContent='Pase válido. '+r.q+(r.q>1?' personas':' persona')+' pueden entrar.'}},
+ ok(e){prv(+e.dataset.p).ok=1;save();all();toast('Proveedor aprobado. Sus tours ya son visibles.')},
+ reset(){try{localStorage.removeItem(KEY)}catch(x){}S=seed();save();all();toast('Demostración reiniciada.')}
+};
+document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}const a=e.target.closest('[data-act]');if(a&&A[a.dataset.act])A[a.dataset.act](a)});
+['fp','fa','fd','fq'].forEach(i=>$('#'+i).addEventListener('input',renderTours));
+$('#gp').addEventListener('change',renderGuia);
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['explorar','pases','guia','admin'].includes(v)&&v!=view)go(v)});
+S=load();fill('#fp',['Bocas del Toro','Chiriquí','Coclé','Colón','Darién','Herrera','Los Santos','Panamá','Panamá Oeste','Veraguas']);$('#fd').min=new Date().toLocaleDateString('en-CA');fill('#fa',[...new Set(S.t.map(t=>t.a))]);
+const h0=location.hash.slice(1);go(['pases','guia','admin'].includes(h0)?h0:'explorar');
+</script></body></html>
