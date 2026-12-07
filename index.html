@@ -62,7 +62,10 @@ input,select{border:2px solid var(--line);background:var(--bg);border-radius:8px
 dialog{border:0;border-radius:28px 28px 28px 8px;background:var(--card);color:var(--ink);padding:22px;width:min(440px,92vw);box-shadow:0 20px 60px #0004}
 dialog::backdrop{background:#0f1b2499}
 dialog .btn{width:100%;margin-top:10px}
-.warn{background:#f1c04e33;border-radius:12px;padding:10px}
+.warn{background:#f1c04e33;border-radius:12px;padding:10px 12px;border-left:5px solid var(--sun)}
+.warn.top{margin:0 0 16px}
+.guide ol{margin:8px 0 0;padding-left:22px}.guide li{margin:8px 0}.guide ul{margin:8px 0 0;padding-left:20px}.guide li::marker{color:var(--leaf);font-weight:800}
+details.adm{margin-top:20px}details.adm>summary{cursor:pointer;font-weight:700;padding:10px 0}
 .ticket{border:2px dashed var(--leaf);border-radius:20px;padding:16px;text-align:center;margin:12px 0}
 .code{font:800 28px 'Bricolage Grotesque';letter-spacing:.15em;color:var(--deep)}
 #toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,120px);background:var(--deep);color:var(--bg);padding:12px 20px;border-radius:99px;transition:transform .3s;z-index:99;max-width:90vw}
@@ -73,7 +76,7 @@ footer{text-align:center;color:var(--mut);padding:30px 5vw;font-size:14px}
 </style></head><body>
 <header>
  <div class="logo"><span class="brand" role="img" aria-label="Logo EcoRuta Panamá"></span>EcoRuta Panamá</div>
- <nav aria-label="Secciones"><button data-go="explorar">Explorar</button><button data-go="pases">Mis pases <b id="nb" hidden></b></button><button data-go="guia">Soy guía</button><button data-go="admin">Administración</button></nav>
+ <nav aria-label="Secciones"><button data-go="explorar">Explorar</button><button data-go="pases">Mis pases <b id="nb" hidden></b></button><button data-go="guia">Soy guía</button><button data-go="seguridad">Seguridad</button></nav>
 </header>
 
 <section id="v-explorar" class="view">
@@ -100,6 +103,7 @@ footer{text-align:center;color:var(--mut);padding:30px 5vw;font-size:14px}
 
 <section id="v-guia" class="view"><main>
  <div class="sec"><h2>Panel del guía</h2><label>Guía<select id="gp"></select></label></div>
+ <p class="warn top" role="note"><b>⚠️ Sin reembolso tras validar.</b> Una vez que se valide el pase, no se puede hacer reembolso.</p>
  <div class="two">
   <div class="panel"><h3>Publicar una salida</h3><p class="mut">Tres datos y listo.</p>
    <label>Tour<select id="gt"></select></label><br>
@@ -113,10 +117,58 @@ footer{text-align:center;color:var(--mut);padding:30px 5vw;font-size:14px}
  <div class="panel"><h3>Ocupación de mis salidas</h3><div id="ocu"></div></div>
 </main></section>
 
-<section id="v-admin" class="view"><main>
- <div class="sec"><h2>Administración</h2><button class="btn ghost sm" data-act="reset">Reiniciar demostración</button></div>
- <div class="two"><div class="panel"><h3>Metas a 3 meses</h3><div id="kpi"></div></div>
- <div class="panel"><h3>Proveedores por aprobar</h3><div id="prov"></div></div></div>
+<section id="v-seguridad" class="view"><main>
+ <div class="sec"><h2>Seguridad a bordo</h2><span class="mut">Qué pasa desde el punto de encuentro hasta que regresas.</span></div>
+ <div class="two guide">
+  <div class="panel"><h3>👤 Quién te guía</h3>
+   <ul>
+    <li>Un <b>guía local</b> de la comunidad o cooperativa, aprobado por EcoRuta antes de publicar sus salidas.</li>
+    <li>Es quien te recibe, valida tu pase y está <b>al mando</b> de la salida de principio a fin.</li>
+    <li>Conoce la ruta, el clima y la zona. Sus instrucciones se siguen siempre.</li>
+    <li>Los grupos son pequeños (los cupos de cada salida), para que el guía pueda atender a todos.</li>
+   </ul></div>
+  <div class="panel"><h3>📍 Antes de salir</h3>
+   <ol>
+    <li>Llega <b>15 minutos antes</b> al punto de encuentro.</li>
+    <li>El guía valida tu pase y cuenta al grupo.</li>
+    <li>Da una <b>charla de seguridad</b>: ruta, duración, reglas y qué hacer si pasa algo.</li>
+    <li>Pregunta por alergias, condiciones de salud o si alguien necesita ayuda especial.</li>
+    <li>Entrega el equipo necesario, como chalecos salvavidas.</li>
+   </ol></div>
+  <div class="panel"><h3>🌿 Durante la actividad</h3>
+   <ul>
+    <li><b>En lancha o en el agua:</b> chaleco salvavidas puesto todo el recorrido y nadie se levanta con la lancha en marcha.</li>
+    <li><b>En senderos:</b> el grupo va junto, el guía al frente y el ritmo lo marca la persona más lenta.</li>
+    <li><b>Con la fauna:</b> sin tocar, perseguir ni alimentar a los animales.</li>
+    <li><b>Con el clima:</b> si hay tormenta o el río crece, el guía suspende o cambia la ruta.</li>
+   </ul></div>
+  <div class="panel"><h3>🆘 Si algo pasa</h3>
+   <ul>
+    <li>El guía lleva <b>botiquín de primeros auxilios</b> y conoce el plan de emergencia de la zona.</li>
+    <li>Si te sientes mal o te lastimas, avísale de inmediato. Puedes parar cuando lo necesites.</li>
+    <li>Si te separas del grupo, quédate donde estás y avisa. No sigas caminando solo.</li>
+    <li>En una emergencia se llama al <b>911</b> y se avisa a EcoRuta.</li>
+   </ul></div>
+  <div class="panel"><h3>🎒 Tu parte como viajero</h3>
+   <ul>
+    <li>Sigue las instrucciones del guía y no te separes del grupo.</li>
+    <li>Lleva agua, protector solar, repelente y ropa y calzado adecuados.</li>
+    <li>No consumas alcohol antes de la salida.</li>
+    <li>Los menores viajan siempre acompañados por un adulto.</li>
+    <li>Respeta a la comunidad, la naturaleza y no dejes basura.</li>
+   </ul></div>
+  <div class="panel"><h3>💬 Después de la salida</h3>
+   <ul>
+    <li>Cuéntanos cómo te fue. Tu opinión ayuda a mantener buenos guías.</li>
+    <li>Si algo no se sintió seguro, repórtalo y lo revisamos con el guía.</li>
+   </ul></div>
+ </div>
+ <p class="mut">Esta guía describe cómo se hará; los detalles pueden variar según el tour. En este prototipo los pagos y los códigos QR son simulados.</p>
+ <details class="adm"><summary>Panel administrativo (demostración)</summary>
+  <div class="sec"><h2>Administración</h2><button class="btn ghost sm" data-act="reset">Reiniciar demostración</button></div>
+  <div class="two"><div class="panel"><h3>Metas a 3 meses</h3><div id="kpi"></div></div>
+  <div class="panel"><h3>Proveedores por aprobar</h3><div id="prov"></div></div></div>
+ </details>
 </main></section>
 
 <footer>Prototipo del proyecto EcoRuta Panamá · Universidad Interamericana de Panamá · Los pagos y códigos QR son simulados.</footer>
@@ -124,6 +176,7 @@ footer{text-align:center;color:var(--mut);padding:30px 5vw;font-size:14px}
 
 <script>
 const $=s=>document.querySelector(s),H=36e5,KEY='ecoruta-v3';
+const ALLPV=['Bocas del Toro','Chiriquí','Coclé','Colón','Darién','Herrera','Los Santos','Panamá','Panamá Oeste','Veraguas'];
 let S,M={},view='explorar';
 const P0=[[1,'Ernesto Pitti','Colón',1],[2,'Cooperativa Barú Verde','Chiriquí',1],[3,'Finca La Esperanza','Coclé',1],[4,'Kayak Chame','Panamá Oeste',1],[5,'Sendero Cerro Azul','Panamá',0],[6,'Bocas Aventura Local','Bocas del Toro',1],[7,'Cooperativa Pirre Verde','Darién',1],[8,'Artesanos y Guías de Ocú','Herrera',1],[9,'Guías de Isla Iguana','Los Santos',1],[10,'Guías de Santa Catalina','Veraguas',1],[11,'Naturaleza Capital','Panamá',1]];
 const T0=[[1,'Paseo en lancha por el río Chagres','Lancha',35,'🛶'],[2,'Amanecer en el volcán Barú','Senderismo',55,'⛰️'],[2,'Aves del bosque de Boquete','Aves',40,'🦜'],[1,'Snorkel y manglares en Portobelo','Lancha',45,'🐠'],[3,'Café y trapiche en El Valle','Finca',30,'🌱'],[3,'Cultura viva en Penonomé','Cultura',25,'🎭'],[4,'Cascadas y sendero en Chame','Senderismo',28,'💧'],[5,'Aves y sendero en Cerro Azul','Aves',38,'🦅'],
@@ -150,8 +203,14 @@ function mod(h){$('#m').innerHTML=h;if(!$('#m').open)$('#m').showModal()}
 function freed(s){S.w.filter(e=>e.s==s.id&&!e.n&&e.q<=s.l).forEach(e=>e.n=1)}
 
 /* Explorar */
-function fill(id,arr){const e=$(id);arr.forEach(v=>e.insertAdjacentHTML('beforeend',`<option>${v}</option>`))}
+function setOpts(id,arr,keep){const e=$(id);e.innerHTML='<option value="">Todas</option>'+arr.map(v=>`<option>${v}</option>`).join('');e.value=arr.includes(keep)?keep:''}
+/* Filtros enlazados: cada selector muestra solo lo que existe para la otra selección */
+function syncFilters(){const now=Date.now(),ok=S.t.filter(t=>prv(t.p).ok&&S.s.some(s=>s.t==t.id&&s.at>now));
+ let pv=$('#fp').value,ac=$('#fa').value;
+ setOpts('#fp',ALLPV.filter(p=>!ac||ok.some(t=>t.a==ac&&t.pv==p)),pv);pv=$('#fp').value;
+ setOpts('#fa',[...new Set(ok.filter(t=>!pv||t.pv==pv).map(t=>t.a))].sort((a,b)=>a.localeCompare(b,'es')),ac)}
 function renderTours(){
+ syncFilters();
  const pv=$('#fp').value,ac=$('#fa').value,dt=$('#fd').value,q=+$('#fq').value||1,now=Date.now();
  const list=S.t.filter(t=>prv(t.p).ok&&(!pv||t.pv==pv)&&(!ac||t.a==ac)).map(t=>({t,s:S.s.filter(s=>s.t==t.id&&s.at>now&&(!dt||new Date(s.at).toLocaleDateString('en-CA')==dt)).sort((a,b)=>a.at-b.at)})).filter(x=>x.s.length);
  $('#cnt').textContent=list.length+' resultados para '+q+(q>1?' personas':' persona');
@@ -240,7 +299,7 @@ const A={
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}const a=e.target.closest('[data-act]');if(a&&A[a.dataset.act])A[a.dataset.act](a)});
 ['fp','fa','fd','fq'].forEach(i=>$('#'+i).addEventListener('input',renderTours));
 $('#gp').addEventListener('change',renderGuia);
-addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(['explorar','pases','guia','admin'].includes(v)&&v!=view)go(v)});
-S=load();fill('#fp',['Bocas del Toro','Chiriquí','Coclé','Colón','Darién','Herrera','Los Santos','Panamá','Panamá Oeste','Veraguas']);$('#fd').min=new Date().toLocaleDateString('en-CA');fill('#fa',[...new Set(S.t.map(t=>t.a))]);
-const h0=location.hash.slice(1);go(['pases','guia','admin'].includes(h0)?h0:'explorar');
+addEventListener('hashchange',()=>{const v=location.hash.slice(1);if(v=='admin')return go('seguridad');if(['explorar','pases','guia','seguridad'].includes(v)&&v!=view)go(v)});
+S=load();$('#fd').min=new Date().toLocaleDateString('en-CA');
+const h0=location.hash.slice(1);go(h0=='admin'?'seguridad':['pases','guia','seguridad'].includes(h0)?h0:'explorar');
 </script></body></html>
