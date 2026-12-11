@@ -56,7 +56,7 @@ input,select{border:2px solid var(--line);background:var(--bg);border-radius:8px
 .row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px dashed var(--line);gap:10px}
 .panel{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px;margin-bottom:16px}
 .pill{border-radius:99px;padding:2px 10px;font-size:13px;font-weight:700;background:var(--sage)}
-.pill.Confirmada,.pill.Completada{background:var(--leaf);color:#fff}.pill.Vencida,.pill.Cancelada{background:var(--red);color:#fff}.pill.pend{background:var(--sun);color:#3a2d00}
+.pill.Confirmada,.pill.Completada{background:var(--leaf);color:#fff}.pill.Vencida,.pill.Cancelada{background:var(--red);color:#fff}.pill.pend{background:var(--sun);color:#3a2d00}.pill.Reembolsada{background:var(--deep);color:var(--bg)}.note{font-size:14px;margin:8px 0 0}
 .bar{height:10px;background:var(--sage);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--leaf)}
 .step{display:flex;gap:10px;align-items:center}.step button{width:40px;height:40px;border-radius:50%;border:2px solid var(--leaf);background:none;font-size:20px;cursor:pointer}
 dialog{border:0;border-radius:28px 28px 28px 8px;background:var(--card);color:var(--ink);padding:22px;width:min(440px,92vw);box-shadow:0 20px 60px #0004}
@@ -103,7 +103,7 @@ footer{text-align:center;color:var(--mut);padding:30px 5vw;font-size:14px}
 
 <section id="v-guia" class="view"><main>
  <div class="sec"><h2>Panel del guía</h2><label>Guía<select id="gp"></select></label></div>
- <p class="warn top" role="note"><b>⚠️ Sin reembolso tras validar.</b> Una vez que se valide el pase, no se puede hacer reembolso.</p>
+ <p class="warn top" role="note"><b>⚠️ Sin reembolso tras validar.</b> Antes de validar, el viajero puede cancelar y recibir su reembolso. Una vez que validas el pase, ya no se puede reembolsar.</p>
  <div class="two">
   <div class="panel"><h3>Publicar una salida</h3><p class="mut">Tres datos y listo.</p>
    <label>Tour<select id="gt"></select></label><br>
@@ -227,11 +227,12 @@ function payModal(id){const r=S.r.find(x=>x.id==id),t=tour(sal(r.s).t);M.pay=id;
  mod(`<h3>Pagar tu reserva</h3><p class="mut">${t.e} ${t.n} · ${r.q} ${r.q>1?'personas':'persona'}</p>
  <div class="ticket">Tus cupos vencen en <div class="code" id="cd">--:--</div></div>
  <div class="row"><span>Total</span><b>B/. ${t.pr*r.q}</b></div>
+ <p class="mut note">Si te arrepientes, puedes cancelar y recibir tu reembolso hasta que el guía valide tu pase. Después de validado, no hay reembolso.</p>
  <fieldset style="border:0;padding:0;margin:10px 0"><legend class="mut">Método de pago</legend><label style="flex-direction:row;gap:8px"><input type="radio" name="mp" value="Tarjeta" checked> Tarjeta</label><label style="flex-direction:row;gap:8px"><input type="radio" name="mp" value="Yappy"> Yappy</label></fieldset>
  <button class="btn" data-act="pay" data-r="${id}">Pagar B/. ${t.pr*r.q}</button>
  <button class="btn ghost" data-act="rej" data-r="${id}">Simular pago rechazado</button><button class="btn ghost" data-act="close">Pagar después</button>`);tick()}
 function passModal(id){const r=S.r.find(x=>x.id==id),t=tour(sal(r.s).t);
- mod(`<h3>Tu pase digital</h3><div class="ticket">${qr(r.pase)}<div class="code">${r.pase}</div><p class="mut">${t.e} ${t.n}<br>${fd(sal(r.s).at)} · ${r.q} ${r.q>1?'personas':'persona'}</p></div><p class="mut">Muestra el código QR o dicta el código corto al guía.</p><button class="btn" data-act="close">Listo</button>`)}
+ mod(`<h3>Tu pase digital</h3><div class="ticket">${qr(r.pase)}<div class="code">${r.pase}</div><p class="mut">${t.e} ${t.n}<br>${fd(sal(r.s).at)} · ${r.q} ${r.q>1?'personas':'persona'}</p></div><p class="mut">Muestra el código QR o dicta el código corto al guía.</p><p class="warn">⚠️ Puedes cancelar con reembolso hasta que el guía valide tu pase. Una vez validado, no se puede reembolsar.</p><button class="btn" data-act="close">Listo</button>`)}
 function qr(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;const N=21;let d='';const f=(x,y)=>(x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9);
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){let on;if(f(x,y)){const a=x<8?x:x-(N-7),b=y<8?y:y-(N-7);const u=Math.max(Math.abs(a-3),Math.abs(b-3));on=u!=2&&u<4}else{h=(h*1664525+1013904223)>>>0;on=h>>>28&1}
   if(on)d+=`M${x} ${y}h1v1h-1z`}
@@ -241,7 +242,8 @@ function qr(seed){let h=0;for(const c of seed)h=(h*31+c.charCodeAt(0))>>>0;const
 function renderPases(){const now=Date.now(),R=[...S.r].reverse();
  $('#mis').innerHTML=(R.length?R.map(r=>{const s=sal(r.s),t=tour(s.t),pend=r.st=='Pendiente de pago';
   return`<div class="panel"><div class="row" style="border:0"><div><h3>${t.e} ${t.n}</h3><span class="mut">${fd(s.at)} · ${r.q} ${r.q>1?'personas':'persona'} · B/. ${t.pr*r.q}</span></div><span class="pill ${pend?'pend':r.st}">${r.st}</span></div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap">${pend?`<button class="btn sm" data-act="paym" data-r="${r.id}">Pagar ahora</button>`:''}${r.st=='Confirmada'?`<button class="btn sm" data-act="pase" data-r="${r.id}">Ver pase</button>`:''}${pend||r.st=='Confirmada'?`<button class="btn ghost sm" data-act="cancel" data-r="${r.id}">Cancelar</button>`:''}</div></div>`}).join(''):`<div class="panel">Aún no tienes reservas. <button class="btn sm" data-go="explorar" style="width:auto">Buscar experiencias</button></div>`)
+  <div style="display:flex;gap:8px;flex-wrap:wrap">${pend?`<button class="btn sm" data-act="paym" data-r="${r.id}">Pagar ahora</button>`:''}${r.st=='Confirmada'?`<button class="btn sm" data-act="pase" data-r="${r.id}">Ver pase</button>`:''}${pend?`<button class="btn ghost sm" data-act="cancelm" data-r="${r.id}">Cancelar</button>`:''}${r.st=='Confirmada'?`<button class="btn ghost sm" data-act="cancelm" data-r="${r.id}">Cancelar y pedir reembolso</button>`:''}</div>
+  ${r.st=='Confirmada'?`<p class="mut note">Puedes cancelar con reembolso completo hasta que el guía valide tu pase.</p>`:''}${r.st=='Completada'?`<p class="mut note">🔒 Pase validado: ya no admite cancelación ni reembolso.</p>`:''}${r.st=='Reembolsada'?`<p class="mut note">Reembolso de B/. ${r.rf} solicitado${r.mp?' a tu '+r.mp:''}.</p>`:''}</div>`}).join(''):`<div class="panel">Aún no tienes reservas. <button class="btn sm" data-go="explorar" style="width:auto">Buscar experiencias</button></div>`)
  +(S.w.length?`<div class="sec"><h2>Lista de espera</h2></div>`+S.w.map(e=>{const s=sal(e.s),t=tour(s.t);return`<div class="panel row" style="border:0"><span>${t.e} ${t.n}<br><span class="mut">${fd(s.at)} · ${e.q} personas</span></span>${e.n&&s.l>=e.q?`<button class="btn sm" data-act="res" data-s="${s.id}" data-q="${e.q}" style="width:auto">¡Hay cupo! Reservar</button>`:`<span class="pill">En espera</span>`}</div>`}).join(''):'');
  const n=S.r.filter(r=>r.st=='Confirmada'||r.st=='Pendiente de pago').length;$('#nb').hidden=!n;$('#nb').textContent=n}
 
@@ -282,8 +284,18 @@ const A={
  pay(e){const r=S.r.find(x=>x.id==e.dataset.r);if(r.st!='Pendiente de pago')return;r.st='Confirmada';r.mp=document.querySelector('[name=mp]:checked').value;r.pase='ECO-'+String(1000+Math.floor(Math.random()*9000));save();all();passModal(r.id);M.pay=0},
  rej(){toast('Pago rechazado. Puedes reintentar antes de que venza el plazo.')},
  pase(e){passModal(+e.dataset.r)},
- cancel(e){const r=S.r.find(x=>x.id==e.dataset.r),s=sal(r.s);const msg=r.st=='Confirmada'?((s.at-Date.now())>=24*H?'Reserva cancelada. Solicitamos tu reembolso.':'Reserva cancelada sin reembolso: faltaban menos de 24 horas.'):'Reserva cancelada.';
-  r.st=r.st=='Confirmada'&&(s.at-Date.now())>=24*H?'Reembolsada':'Cancelada';s.l+=r.q;freed(s);save();all();toast(msg)},
+ cancelm(e){const r=S.r.find(x=>x.id==e.dataset.r);if(!r||(r.st!='Confirmada'&&r.st!='Pendiente de pago')){toast(r&&r.st=='Completada'?'Este pase ya fue validado y no se puede reembolsar.':'Esta reserva ya no se puede cancelar.');all();return}
+  const t=tour(sal(r.s).t),paid=r.st=='Confirmada';
+  mod(`<h3>¿Cancelar esta reserva?</h3><p class="mut">${t.e} ${t.n} · ${fd(sal(r.s).at)} · ${r.q} ${r.q>1?'personas':'persona'}</p>
+  ${paid?`<div class="row"><span>Reembolso</span><b>B/. ${t.pr*r.q}</b></div><p class="mut note">Te devolvemos el total a tu ${r.mp||'método de pago'}. Tu pase dejará de ser válido.</p>`:`<p class="mut note">Liberamos tus cupos. No se te cobró nada.</p>`}
+  <button class="btn red" data-act="cancel" data-r="${r.id}">${paid?'Sí, cancelar y reembolsar':'Sí, cancelar'}</button><button class="btn ghost" data-act="close">No, conservar mi reserva</button>`)},
+ cancel(e){const r=S.r.find(x=>x.id==e.dataset.r);$('#m').close();
+  /* Solo se puede cancelar si NO está validado (Completada) */
+  if(!r||(r.st!='Confirmada'&&r.st!='Pendiente de pago')){toast(r&&r.st=='Completada'?'Este pase ya fue validado y no se puede reembolsar.':'Esta reserva ya no se puede cancelar.');all();return}
+  const s=sal(r.s),t=tour(s.t),paid=r.st=='Confirmada';
+  if(paid){r.st='Reembolsada';r.rf=t.pr*r.q;r.rfAt=Date.now()}else r.st='Cancelada';
+  if(M.pay==r.id)M.pay=0;
+  s.l+=r.q;freed(s);save();all();toast(paid?'Reserva cancelada. Reembolso de B/. '+r.rf+' solicitado.':'Reserva cancelada.')},
  addsal(){const t=+$('#gt').value,at=new Date($('#gd').value).getTime(),c=+$('#gc').value;
   if(!t||!at||at<=Date.now()){toast('Elige una fecha y hora futuras.');return}if(!(c>0)){toast('Los cupos deben ser mayores que 0.');return}
   S.s.push({id:Math.max(...S.s.map(x=>x.id))+1,t,at,c,l:c});save();all();toast('Salida publicada. Ya aparece en la búsqueda.')},
@@ -291,8 +303,9 @@ const A={
   if(!r)m.textContent='Ese código no existe. Revisa que esté bien escrito.';
   else if(tour(sal(r.s).t).p!=gp())m.textContent='Ese pase es de otra salida, no de las tuyas.';
   else if(r.st=='Completada')m.textContent='Ese pase ya fue usado.';
+  else if(r.st=='Reembolsada')m.textContent='Ese pase fue cancelado y reembolsado. No es válido.';
   else if(r.st!='Confirmada')m.textContent='Ese pase no está activo: '+r.st+'.';
-  else{r.st='Completada';save();all();m.textContent='Pase válido. '+r.q+(r.q>1?' personas':' persona')+' pueden entrar.'}},
+  else{r.st='Completada';save();all();m.textContent='Pase válido. '+r.q+(r.q>1?' personas':' persona')+' pueden entrar. Desde ahora esta reserva ya no admite reembolso.'}},
  ok(e){prv(+e.dataset.p).ok=1;save();all();toast('Proveedor aprobado. Sus tours ya son visibles.')},
  reset(){try{localStorage.removeItem(KEY)}catch(x){}S=seed();save();all();toast('Demostración reiniciada.')}
 };
